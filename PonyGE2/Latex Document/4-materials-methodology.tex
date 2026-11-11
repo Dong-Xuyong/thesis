@@ -169,6 +169,13 @@ The hierarchy found is then evaluated, without further changes, on the test peri
 \section{Adopted Methodology}
 \label{sec:adopted-methodology}
 
+The methodology is experimental and quantitative: the choice of aggregation is treated as the optimisation problem of Equation~\eqref{eq:problem}, and candidate hierarchies are compared by measuring how well anomalies are detected on the series they produce.
+It combines three components, each chosen to remove one obstacle.
+First, the operational data has no reliable anomaly labels, so synthetic anomalies with known positions are injected and used as ground truth.
+Second, a hierarchy can only be judged by running a detector on all of its leaf series, and this has to be repeated for every candidate of the search; the detector must therefore work on any series without labels or training, which is why the \ac{MP} is used, with a fixed window of one week.
+Third, the admissible hierarchies are far too many to enumerate (Section~\ref{sec:hierarchies}), so they are defined by a grammar, which guarantees that every candidate is a valid and readable hierarchy, and explored with \ac{GE}.
+The \ac{AUC} links the three components: it compares the \ac{MP} scores with the injected labels without requiring a detection threshold, and it is returned to the search as the fitness.
+
 Figure~\ref{fig:workflow} summarises the pipeline, which has five stages.
 
 \begin{figure}[H]
@@ -200,8 +207,18 @@ Figure~\ref{fig:workflow} summarises the pipeline, which has five stages.
     The best hierarchy of each run is re-evaluated on the training and test periods and compared with fixed aggregation baselines (Chapter~\ref{chap:results}).
 \end{enumerate}
 
+Figure~\ref{fig:workflow} shows how the last two stages are connected, once the data has been prepared, injected and partitioned.
+In the upper block, PonyGE2 reads the parameter file and the grammar and generates candidate phenotypes; each candidate is passed, together with the training data, to the aggregation and scoring module, and the resulting \ac{AUC} is returned to the search as its fitness.
+In the two lower blocks, the best phenotype of the run is passed to the same module, first with the training data and then with the test data, which gives the training and test scores reported in Chapter~\ref{chap:results}.
+A single module, on the right of the figure, builds the leaf series and computes the \ac{AUC} in all three cases.
+
 The detector is the same in every case.
 What changes from one candidate to another is only the set of series it is applied to, so differences in fitness measure the effect of the aggregation and not of the detector.
+The rest of the experiment is fixed for the same reason: the anomalies are injected once, before the data is partitioned, and the same training and test sets are used in every run.
+Because \ac{GE} is stochastic, the search is repeated in ten independent runs with different random seeds, each with 510 fitness evaluations on the training period.
+The test period is never used during the search; it only serves to score the best hierarchy of each run.
+The same scoring is applied to seven fixed hierarchies, from the fully aggregated series to full disaggregation, which serve as baselines, and the ten evolved hierarchies are compared with each baseline using a Wilcoxon signed-rank test (Section~\ref{sec:setup}).
+Since the fitness ignores leaves that contain no anomalies (Section~\ref{sec:fitness-evaluation}), a pooled \ac{AUC} that also counts them is reported as a robustness check.
 
 \section{Anomaly Injection}
 \label{sec:anomaly-injection}

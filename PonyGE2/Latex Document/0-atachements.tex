@@ -1,13 +1,13 @@
 \phantomsection
 \section*{Copyright and terms of use of the work by third parties}
 
-This is an academic work that can be used by third parties as long as internationally accepted rules and good practices are respected with regard to copyright and related rights.
-The work may be used under the terms of the licence below.
-If a use is not covered by that licence, the user should contact the author through the RepositóriUM of the University of Minho.
+This is an academic work that can be used by third parties as long as the internationally accepted rules and good practices are respected, with regard to copyright and related rights.
+Thus, the present work can be used under the terms foreseen in the license indicated below.
+If the user needs permission to be able to use the work under conditions not provided for in the indicated licensing, he/she should contact the author, through the RepositóriUM of the University of Minho.
 
 \noindent\includegraphics[width=32mm]{assets/cc/CCBYNC.png}
 
-\noindent\textbf{Licence granted to users of this work}\\
+\noindent\textbf{License granted to users of this work}\\
 Attribution-NonCommercial\\
 CC BY-NC\\
 \url{https://creativecommons.org/licenses/by-nc/4.0/}
@@ -36,7 +36,7 @@ I hereby declare having conducted this academic work with integrity.
 I confirm that I have not used plagiarism or any form of undue use of information or falsification of results along the process leading to its elaboration.
 I further declare that I have fully acknowledged the Code of Ethics and Conduct of the University of Minho.
 
-\section*{Declaration on the use of artificial intelligence (AI) tools}
+\section*{Declaration on the use of Artificial Intelligence (AI) tools}
 
 I hereby declare having acted this academic work with integrity and confirm that I have not resorted to any form of undue use of AI tools, nor to the falsification or omission of information, sources, data, results or processes in any of the stages leading to its elaboration.
 
@@ -44,24 +44,20 @@ I further declare that any use of AI tools was done in a transparent and respons
 
 I further declare that I have fully acknowledged the Code of Ethics and Conduct of the University of Minho, as well as the applicable standards of academic integrity and data protection.
 
-\noindent\textbf{TODO(Dong):} Annex 4 requires the AI tools, and how they were used, to be noted in the work. Fill in the items below and delete this note.
-\begin{itemize}
-  \item \textbf{TODO(Dong):} name every AI tool used.
-  \item \textbf{TODO(Dong):} state how each tool was used, and at which stage of the work.
-  \item \textbf{TODO(Dong):} state where in the dissertation that use is noted.
-  \item \textbf{TODO(Dong):} state how the output was critically checked.
-\end{itemize}
+\noindent\textbf{Use of AI tools in this work.}
+Large language model systems were used to surface candidate papers and related search terms during the bibliographic search (Section~\ref{sec:search-method}).
+Claude Opus 5.5, used through the Cursor editor, supported the translation of the abstract into Portuguese, the review of draft chapters for consistency and clarity, and the revision of methodology text against the implementation.
+All AI-assisted content was checked by the author against the sources, the code and the experimental results.
 
 \clearpage
 \phantomsection
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-\begin{center}
-\textbf{TODO(Dong): Portuguese title of the dissertation.}
-\end{center}
-
 \begin{otherlanguage}{portuguese}
+\noindent\textbf{Otimização de estruturas hierárquicas para a deteção de anomalias em dados de séries temporais agrupadas}
+\medskip
+
 Esta dissertação foca-se na deteção de anomalias em dados de séries temporais agrupadas de telecomunicações provenientes de uma rede real.
 As redes de telecomunicações modernas geram grandes volumes de tráfego que devem ser monitorizados para detetar comportamento anómalo que pode afetar a fiabilidade do serviço, o aprovisionamento de capacidade e a tomada de decisão operacional.
 Estes conjuntos de dados estão estruturados ao longo de várias dimensões categóricas, o que cria muitos níveis de agregação possíveis e dificulta a decisão sobre quais séries temporais analisar.
@@ -72,23 +68,20 @@ Em vez disso, este trabalho explora estruturas hierárquicas parciais que podem 
 Uma gramática formal gera automaticamente estruturas hierárquicas.
 Cada candidata é pontuada com o Matrix Profile, e a área sob a curva ROC (AUC) dessas pontuações é a aptidão da procura.
 Para além de hierarquias predefinidas, o método pode descobrir automaticamente estruturas de agregação úteis.
-Para este efeito, recorre-se à Evolução Gramatical (\ac{GE}) \parencite{oneill2001grammatical,oneill2003}.
+Para este efeito, recorre-se à Evolução Gramatical (\acs{GE}) \parencite{oneill2001grammatical,oneill2003}.
 A principal contribuição é um enquadramento reproduzível e interpretável para a procura de estruturas de agregação com um detetor fixo em séries temporais de telecomunicações.
 As hierarquias evoluídas atingiram uma AUC de teste de $0{,}678 \pm 0{,}066$, cerca de 0,10 a 0,14 acima da série totalmente agregada e das divisões por Call, Event e Service Type ($p = 0{,}002$).
 
-\noindent\textbf{Palavras-chave:} deteção de anomalias, telecomunicações, séries temporais hierárquicas, séries temporais agrupadas, Evolução Gramatical, Matrix Profile.
+\noindent\textbf{Palavras-chave:} deteção de anomalias, Evolução Gramatical, Matrix Profile, séries temporais agrupadas, telecomunicações.
 \end{otherlanguage}
-
-\noindent\textbf{TODO(Dong):} Cut the keywords above to 3--5 and list them in alphabetical order (RT-80/2026, item 11). Do not choose the subset here. The resumo, title and keywords must fit on one page.
 
 \clearpage
 \phantomsection
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 
-\begin{center}
-\textbf{Hierarchical structure optimization for anomaly detection in grouped time series data}
-\end{center}
+\noindent\textbf{Hierarchical structure optimization for anomaly detection in grouped time series data}
+\medskip
 
 This dissertation focuses on anomaly detection in grouped telecommunications time-series data from a real network.
 Modern telecommunications networks generate large volumes of traffic that must be monitored to detect anomalous behaviour that can affect service reliability, capacity provisioning, and operational decision-making.
@@ -100,13 +93,11 @@ Instead, this work explores partial hierarchical structures that may reveal abno
 A formal grammar automatically generates hierarchical structures.
 Each candidate is scored with the Matrix Profile, and the area under the ROC curve (AUC) of those scores is the fitness of the search.
 In addition to predefined hierarchies, the method can discover useful aggregation structures automatically.
-To this end, Grammatical Evolution (\ac{GE}) \parencite{oneill2001grammatical,oneill2003} is used.
+To this end, Grammatical Evolution (\acs{GE}) \parencite{oneill2001grammatical,oneill2003} is used.
 The main contribution is a reproducible, interpretable framework for searching aggregation structures with a fixed detector for telecommunications time series.
 The evolved hierarchies reached a test AUC of $0.678 \pm 0.066$, roughly 0.10 to 0.14 above the fully aggregated series and the Call, Event, and Service Type splits ($p = 0.002$).
 
-\noindent\textbf{Keywords:} anomaly detection, telecommunications, hierarchical time series, grouped time series, Grammatical Evolution, Matrix Profile.
-
-\noindent\textbf{TODO(Dong):} Cut the keywords above to 3--5 and list them in alphabetical order (RT-80/2026, item 12). Do not choose the subset here. The abstract, title and keywords must fit on one page.
+\noindent\textbf{Keywords:} anomaly detection, Grammatical Evolution, grouped time series, Matrix Profile, telecommunications.
 
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -120,17 +111,18 @@ The evolved hierarchies reached a test AUC of $0.678 \pm 0.066$, roughly 0.10 to
     \acro{BNF}{\textit{Backus--Naur Form}}
     \acro{CDR}{\textit{Call Detail Record}}
     \acro{CNN}{\textit{Convolutional Neural Network}}
-    \acro{GA}{\textit{Genetic Algorithm}}
     \acro{GE}{\textit{Grammatical Evolution}}
     \acro{GP}{\textit{Genetic Programming}}
+    \acro{GPU}{\textit{Graphics Processing Unit}}
     \acro{ISP}{\textit{Internet Service Provider}}
     \acro{KPI}{\textit{Key Performance Indicator}}
-    \acro{LSTM}{\textit{Long Short-Term Memory}}
+    \acro{LLM}{\textit{Large Language Model}}
     \acro{MAE}{\textit{Mean Absolute Error}}
     \acro{MP}{\textit{Matrix Profile}}
     \acro{PIG}{\textit{Position-Independent Grow}}
     \acro{ROC}{\textit{Receiver Operating Characteristic}}
     \acro{ROI}{\textit{Region of Interest}}
+    \acro{SMS}{\textit{Short Message Service}}
     \acro{VAE}{\textit{Variational Autoencoder}}
 \end{acronym}
 
