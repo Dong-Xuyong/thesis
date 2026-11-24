@@ -2,7 +2,7 @@
 \label{chap:results}
 
 This chapter reports the experimental evaluation of the aggregation hierarchies evolved with \ac{GE}.
-Section~\ref{sec:setup} summarises the experimental configuration.
+Section~\ref{sec:setup} summarises the experimental configuration, which is described in full in Chapter~\ref{chap:methodology}.
 Section~\ref{sec:performance} compares the evolved hierarchies with seven fixed aggregation baselines under two scoring schemes.
 Section~\ref{sec:ts-visualisation} illustrates the behaviour of the detector on individual series, Section~\ref{sec:ge-analysis} analyses the search process and the evolved structures, and Section~\ref{sec:discussion} discusses the findings.
 Section~\ref{sec:limitations} closes the chapter with the threats to validity.
@@ -12,36 +12,17 @@ Section~\ref{sec:limitations} closes the chapter with the threats to validity.
 
 \subsection{Data, Split and Labels}
 
-The experiments use the hourly \#Events series of the switch data described in Chapter~3, after synthetic anomaly injection (Figure~\ref{fig:workflow}).
-The data is split temporally, without shuffling:
-\begin{itemize}
-    \item \textbf{Training period:} 18 July 2022 00:00 to 14 September 2022 18:00 (1{,}411 hours);
-    \item \textbf{Test period:} 14 September 2022 19:00 to 13 October 2022 21:00 (699 hours).
-\end{itemize}
-For every leaf of a hierarchy, the filtered records are aggregated to an hourly series and aligned to the full hourly range of the split, with missing hours filled with zero.
-Sparse feature combinations therefore become series that are zero for most hours.
+The experiments use the data, the injected anomalies and the temporal split described in Chapter~\ref{chap:methodology}: the hierarchies are evolved on the training period (1{,}411 hours) and evaluated on the test period (699 hours), and the leaf series are built and aligned as in Section~\ref{sec:grammar-to-series}.
 
-Each injected anomaly modifies a single hour: the 168-hour window is only used to estimate the local mean $\mu$ and standard deviation $\sigma$, and the modified value is placed outside $\mu \pm 3\sigma$.
-The labels are therefore \emph{point} anomalies.
-Because each anomaly affects one feature combination, the share of anomalous hours depends on the granularity of the view.
+The labels are point anomalies (Section~\ref{sec:anomaly-injection}).
+Because each anomaly affects one segment of the traffic, the share of anomalous hours depends on the granularity of the view.
 In the test period it is 4.3\% for the fully aggregated series, between 1.6\% and 2.7\% for the single-category views, 0.8\% on average for the evolved hierarchies and 0.12\% for full disaggregation.
 
-\subsection{Anomaly Scoring and Evaluation Metrics}
+\subsection{Evaluation Metrics}
 
-Each leaf series is scored with the \ac{MP} computed by STUMPY \parencite{law2019stumpy} with a window of $m = 168$ hours (one week).
-The anomaly score of each hour is the first difference of the matrix profile, min--max normalised to $[0, 1]$.
-Since no complete window exists for the first $m$ hours of a split, these hours are not scored and their labels are ignored.
-
-Two metrics are reported.
-The first, used as fitness during the search, is the event-weighted mean of the leaf \ac{AUC}s:
-\begin{equation}
-    \mathrm{AUC}_{H} = \sum_{\ell \in \mathcal{V}} w_\ell \, \mathrm{AUC}_\ell,
-    \qquad
-    w_\ell = \frac{E_\ell}{\sum_{k \in \mathcal{V}} E_k},
-    \label{eq:weighted-auc}
-\end{equation}
-where $\mathrm{AUC}_\ell$ is the \ac{ROC} \ac{AUC} of leaf $\ell$, $E_\ell$ its total number of events, and $\mathcal{V}$ the set of leaves that contain both normal and anomalous hours after the first $m$ hours.
-Leaves without anomalies are excluded from $\mathcal{V}$, so false alarms raised on them do not affect the metric.
+Each leaf series is scored as described in Section~\ref{sec:fitness-evaluation}, and two metrics are reported.
+The first is the event-weighted \ac{AUC} of Equation~\eqref{eq:weighted-auc-ch4}, the fitness used during the search.
+It excludes the leaves without anomalies, so false alarms raised on them do not affect it.
 This is referred to as the \emph{original} metric.
 
 As a robustness check, a \emph{pooled} \ac{AUC} is also computed: the scores and labels of all leaves are concatenated into a single \ac{ROC} curve, so anomaly-free leaves contribute negatives and their false alarms are counted.
@@ -50,36 +31,7 @@ The 5\% threshold matches the injection rate and is deliberately generous given 
 
 \subsection{Search Configuration}
 
-The search uses PonyGE2 \parencite{fenton2017} with the grammar \texttt{mobai\_nop.pybnf}, which covers five categorical features (Call, Event, Subscriber, Traffic and Service Type).
-Partner Description is excluded because of its high entropy (8.4 bits, Chapter~\ref{chap:methodology}).
-Table~\ref{tab:ge-config} lists the configuration used in the experimental campaign.
-Population size and number of generations were reduced to 10 and 50 because of the computational budget: each fitness evaluation builds and scores every leaf of a hierarchy.
-Each run took between 13 and 20 minutes with four runs in parallel.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Configuration of the experimental campaign}
-    \label{tab:ge-config}
-    \begin{tabular}{ll}
-        \toprule
-        Parameter & Value \\
-        \midrule
-        Grammar & \texttt{mobai\_nop.pybnf} (5 features) \\
-        Population size & 10 \\
-        Generations & 50 (510 evaluations per run) \\
-        Independent runs & 10 (random seeds 0--9) \\
-        Initialisation & \ac{PIG}, maximum initial depth 5 \\
-        Maximum tree depth & 20 \\
-        Maximum genome length & 500 codons \\
-        Codon size & 100{,}000 \\
-        Selection & Tournament, size 2 \\
-        Crossover & Variable one-point, probability 0.75 \\
-        Mutation & Integer flip per codon \\
-        Replacement & Generational, with elitism \\
-        Fitness & $\mathrm{AUC}_H$ (Equation~\ref{eq:weighted-auc}) on the training period \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+The search uses the grammar and the configuration of Table~\ref{tab:ge-params}, in ten independent runs with random seeds 0 to 9 (Section~\ref{sec:tools}).
 
 For each run, the best individual of the final generation is evaluated on both periods.
 When a single evolved hierarchy is analysed in detail, the run with the highest \emph{training} fitness is used (seed 7); selecting by test performance would leak information from the test set.
@@ -130,14 +82,14 @@ They are statistically indistinguishable from the Traffic Type split ($p = 0.92$
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.85\textwidth]{figures/results/auc_vs_baselines_train.png}
+    \includegraphics[width=0.85\textwidth]{figures/results/auc_vs_baselines_train.png}
     \caption[Training AUC of evolved hierarchies and fixed baselines]{Training \ac{AUC} (18 July--14 September 2022) of the fixed baselines (grey circles) and distribution of the training \ac{AUC} of the best evolved hierarchy over 10 runs (box plot and red points).}
     \label{fig:auc-baselines-train}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.85\textwidth]{figures/results/auc_vs_baselines_test.png}
+    \includegraphics[width=0.85\textwidth]{figures/results/auc_vs_baselines_test.png}
     \caption[Test AUC of evolved hierarchies and fixed baselines]{Test \ac{AUC} (14 September--13 October 2022) of the fixed baselines (blue diamonds) and distribution of the test \ac{AUC} of the best evolved hierarchy over 10 runs (box plot and red points). Rows and horizontal axis are the same as in Figure~\ref{fig:auc-baselines-train}.}
     \label{fig:auc-baselines-test}
 \end{figure}
@@ -174,7 +126,7 @@ The Subscriber Type split drops from 0.734 to 0.581, while the Event Type and Se
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=\textwidth]{figures/results/pooled_vs_original.png}
+    \includegraphics[width=\textwidth]{figures/results/pooled_vs_original.png}
     \caption[Original vs pooled test AUC]{Test \ac{AUC} under the original metric (leaves with anomalies only) and the pooled metric (all leaves). Error bars show the standard deviation over the 10 evolved hierarchies.}
     \label{fig:pooled-original}
 \end{figure}
@@ -195,7 +147,7 @@ Under pooled scoring, however, two single-feature splits with two to four leaves
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.75\textwidth]{figures/results/leaves_vs_auc.png}
+    \includegraphics[width=0.75\textwidth]{figures/results/leaves_vs_auc.png}
     \caption[Test AUC against number of leaf series]{Test \ac{AUC} (original metric) against the number of leaf series to monitor, on a logarithmic scale.}
     \label{fig:leaves-auc}
 \end{figure}
@@ -208,7 +160,7 @@ Training fitness is a weak guide to test performance: across runs, the Spearman 
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.6\textwidth]{figures/results/train_vs_test.png}
+    \includegraphics[width=0.6\textwidth]{figures/results/train_vs_test.png}
     \caption[Train vs test AUC]{Training against test \ac{AUC} (original metric) for each evolved hierarchy and baseline. Points below the diagonal lose \ac{AUC} on the test period.}
     \label{fig:train-test}
 \end{figure}
@@ -221,7 +173,7 @@ The three leaves were selected by rank, as the leaves with the best, median and 
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=\textwidth]{figures/results/ts_leaf_examples.png}
+    \includegraphics[width=\textwidth]{figures/results/ts_leaf_examples.png}
     \caption[Leaf series, labelled anomalies and Matrix Profile scores]{Test period for the best, median and worst leaf of the best evolved hierarchy (seed 7) and for the fully aggregated series. Blue: hourly \#Events; orange: labelled anomalous hours; red: normalised \ac{MP} score ($m = 168$).}
     \label{fig:ts-examples}
 \end{figure}
@@ -250,7 +202,7 @@ More generations would likely increase training fitness, but, given the generali
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.75\textwidth]{figures/results/fitness_evolution.png}
+    \includegraphics[width=0.75\textwidth]{figures/results/fitness_evolution.png}
     \caption[Fitness evolution]{Best training fitness per generation for each of the 10 runs (faint lines), their mean (solid) and the mean population average (dashed).}
     \label{fig:fitness}
 \end{figure}
@@ -262,8 +214,8 @@ It contains 34 leaves, splits first on Event Type, and uses up to five condition
 
 \begin{figure}[htbp]
     \centering
-    \includefig[width=0.88\textwidth]{figures/results/phenotype_tree.png}
-    \caption[Best evolved hierarchy (seed 7)]{Hierarchy evolved by seed 7. Each path from the root to a leaf is a conjunction of filters, with boxes coloured by feature. Leaves are coloured by test \ac{AUC} and sized by their weight $w_\ell$ in Equation~\ref{eq:weighted-auc}; leaves without both classes in the test period are not scored.}
+    \includegraphics[width=0.88\textwidth]{figures/results/phenotype_tree.png}
+    \caption[Best evolved hierarchy (seed 7)]{Hierarchy evolved by seed 7. Each path from the root to a leaf is a conjunction of filters, with boxes coloured by feature. Leaves are coloured by test \ac{AUC} and sized by their weight $w_\ell$ in Equation~\eqref{eq:weighted-auc-ch4}; leaves without both classes in the test period are not scored.}
     \label{fig:phenotype-tree}
 \end{figure}
 
@@ -329,7 +281,7 @@ The objectives in Chapter~1 can be answered as follows.
 
 The same hierarchies rank differently under the two metrics, which is the main methodological finding of this work.
 Under the original metric, full disaggregation is the best hierarchy (0.877); under pooled scoring it falls below the evolved hierarchies (0.600).
-The reason is the exclusion of anomaly-free leaves from Equation~\ref{eq:weighted-auc}: with 1{,}555 leaves, most leaves contain no anomaly, and the false alarms raised on them are not counted.
+The reason is the exclusion of anomaly-free leaves from Equation~\eqref{eq:weighted-auc-ch4}: with 1{,}555 leaves, most leaves contain no anomaly, and the false alarms raised on them are not counted.
 The precision of 0.4\% among the top 5\% of scores shows the operational cost hidden by the original metric.
 
 The same mechanism affects the search.

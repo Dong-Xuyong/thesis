@@ -1,100 +1,96 @@
 \babel@toc {english}{}\relax 
 \contentsline {section}{Resumo}{v}{section*.4}%
-\babel@toc {portuguese}{}\relax 
-\babel@toc {english}{}\relax 
 \contentsline {section}{Abstract}{vi}{section*.5}%
 \contentsline {section}{List of abbreviations and acronyms}{ix}{section*.7}%
 \contentsline {section}{List of Figures}{x}{section*.8}%
-\contentsline {section}{List of Tables}{xi}{section*.9}%
+\contentsline {section}{List of Tables}{xi}{section*.10}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Motivation}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Objectives}{1}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Contributions}{2}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Document Organization}{3}{section.1.4}%
-\contentsline {chapter}{\numberline {2}Background}{4}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Search Method}{4}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Time Series}{4}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Hierarchical Time Series}{5}{subsection.2.2.1}%
-\contentsline {subsubsection}{Approaches to Hierarchical Forecasting}{6}{figure.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Grouped Time Series}{6}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Anomaly Detection}{7}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Matrix Profile and Discords}{8}{subsection.2.3.1}%
-\contentsline {section}{\numberline {2.4}Anomaly Generation}{8}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Rule-Based Approaches}{8}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Validation of Synthetic Anomalies}{8}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}Grammatical Evolution}{9}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Combinatorial Optimization}{9}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Genetic Programming}{9}{subsection.2.5.2}%
-\contentsline {subsubsection}{Grammatical Evolution}{10}{figure.2.3}%
-\contentsline {subsection}{\numberline {2.5.3}Backus-Naur Form}{10}{subsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.5.4}Initialization Phase}{12}{subsection.2.5.4}%
-\contentsline {subsection}{\numberline {2.5.5}Selection Mechanism}{12}{subsection.2.5.5}%
-\contentsline {subsection}{\numberline {2.5.6}Variation Operators}{12}{subsection.2.5.6}%
-\contentsline {subsection}{\numberline {2.5.7}Replacement Strategy}{13}{subsection.2.5.7}%
-\contentsline {section}{\numberline {2.6}Metrics}{13}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Precision and Recall}{13}{subsection.2.6.1}%
-\contentsline {subsubsection}{Precision}{13}{subsection.2.6.1}%
-\contentsline {subsubsection}{Recall}{13}{equation.2.6.5}%
-\contentsline {subsection}{\numberline {2.6.2}Trade-off and Applications}{13}{subsection.2.6.2}%
-\contentsline {subsubsection}{F1 Score}{14}{subsection.2.6.2}%
-\contentsline {subsection}{\numberline {2.6.3}Area Under the ROC Curve (AUC)}{14}{subsection.2.6.3}%
-\contentsline {subsubsection}{Interpretation and Calculation}{14}{subsection.2.6.3}%
-\contentsline {subsubsection}{Advantages and Limitations}{14}{equation.2.6.8}%
-\contentsline {section}{\numberline {2.7}Literature Review}{15}{section.2.7}%
+\contentsline {section}{\numberline {1.4}Document Organization}{2}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Background}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Search Method}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Time Series}{3}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Hierarchical Time Series}{4}{subsection.2.2.1}%
+\contentsline {subsubsection}{Approaches to Hierarchical Forecasting}{5}{figure.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Grouped Time Series}{5}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Anomaly Detection}{6}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Matrix Profile and Discords}{6}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Anomaly Generation}{7}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Rule-Based Approaches}{7}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Validation of Synthetic Anomalies}{7}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Grammatical Evolution}{7}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Combinatorial Optimization}{7}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Genetic Programming}{8}{subsection.2.5.2}%
+\contentsline {subsubsection}{Grammatical Evolution}{8}{figure.2.3}%
+\contentsline {subsection}{\numberline {2.5.3}Backus-Naur Form}{9}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Initialization Phase}{9}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Selection Mechanism}{10}{subsection.2.5.5}%
+\contentsline {subsection}{\numberline {2.5.6}Variation Operators}{10}{subsection.2.5.6}%
+\contentsline {subsection}{\numberline {2.5.7}Replacement Strategy}{10}{subsection.2.5.7}%
+\contentsline {section}{\numberline {2.6}Metrics}{11}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Precision and Recall}{11}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Trade-off and Applications}{11}{subsection.2.6.2}%
+\contentsline {subsubsection}{F1 Score}{11}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Area Under the ROC Curve (AUC)}{11}{subsection.2.6.3}%
+\contentsline {subsubsection}{Interpretation and Calculation}{12}{subsection.2.6.3}%
+\contentsline {subsubsection}{Advantages and Limitations}{12}{equation.2.8}%
+\contentsline {section}{\numberline {2.7}Literature Review}{12}{section.2.7}%
 \setcounter {tocdepth}{1}
-\contentsline {subsection}{\numberline {2.7.1}Anomaly Detection in Telecommunications Networks}{15}{subsection.2.7.1}%
-\contentsline {subsection}{\numberline {2.7.2}Anomaly Detection in Grouped Time Series}{16}{subsection.2.7.2}%
-\contentsline {subsection}{\numberline {2.7.3}Anomaly Detection in Hierarchical Time Series}{17}{subsection.2.7.3}%
-\contentsline {subsection}{\numberline {2.7.4}Matrix Profile and Time-Series Discord Detection}{17}{subsection.2.7.4}%
-\contentsline {subsection}{\numberline {2.7.5}Combinatorial Optimisation for Selecting Time Series}{18}{subsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.7.1}Anomaly Detection in Telecommunications Networks}{12}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Anomaly Detection in Grouped Time Series}{13}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Anomaly Detection in Hierarchical Time Series}{14}{subsection.2.7.3}%
+\contentsline {subsection}{\numberline {2.7.4}Matrix Profile and Time-Series Discord Detection}{14}{subsection.2.7.4}%
+\contentsline {subsection}{\numberline {2.7.5}Combinatorial Optimisation for Selecting Time Series}{15}{subsection.2.7.5}%
 \setcounter {tocdepth}{1}
-\contentsline {chapter}{\numberline {3}Materials and Methodology}{20}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Problem Formulation}{20}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Data Description}{20}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Categorical Feature Analysis}{22}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Formal Problem Statement}{24}{subsection.3.1.3}%
-\contentsline {section}{\numberline {3.2}Adopted Methodology}{25}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Anomaly Injection}{27}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Hierarchical Data Structures}{31}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Size of the Search Space}{32}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Grammar}{32}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}From Genotype to Hierarchy}{33}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}From Grammar to Series}{34}{subsection.3.4.4}%
-\contentsline {section}{\numberline {3.5}Fitness Evaluation}{34}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Matrix Profile Scoring}{35}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Weighted AUC}{35}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Evaluation Procedure}{36}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Genetic Programming Implementation}{37}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Genome Structure}{38}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Search Operators and Parameters}{39}{subsection.3.6.2}%
-\contentsline {section}{\numberline {3.7}Technological Tools and Computational Environment}{39}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Reused and Developed Components}{41}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Computational Environment}{42}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}Reproducibility}{43}{subsection.3.7.3}%
-\contentsline {chapter}{\numberline {4}Results and Discussion}{44}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Experimental Setup}{44}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Data, Split and Labels}{44}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Anomaly Scoring and Evaluation Metrics}{45}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Search Configuration}{45}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {4.1.4}Baselines and Statistical Testing}{46}{subsection.4.1.4}%
-\contentsline {section}{\numberline {4.2}Performance Analysis}{47}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Comparison with Fixed Baselines}{47}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Robustness Check: Pooled Scoring}{47}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Hierarchy Size and Detection Quality}{49}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Generalisation}{51}{subsection.4.2.4}%
-\contentsline {section}{\numberline {4.3}Time Series Visualisation}{51}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Genetic Programming Analysis}{52}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Fitness Evolution}{52}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Best Evolved Hierarchy}{53}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Structure Across Runs}{54}{subsection.4.4.3}%
-\contentsline {section}{\numberline {4.5}Discussion}{55}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Research Objectives}{55}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Sensitivity to the Evaluation Metric}{56}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Generalisation Gap}{56}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Parsimony and Interpretability}{56}{subsection.4.5.4}%
-\contentsline {subsection}{\numberline {4.5.5}Behaviour of the Matrix Profile Scorer}{56}{subsection.4.5.5}%
-\contentsline {subsection}{\numberline {4.5.6}Relation to Previous Work}{57}{subsection.4.5.6}%
-\contentsline {section}{\numberline {4.6}Limitations}{57}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Conclusions and Future Works}{58}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusions}{58}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Future Work}{60}{section.5.2}%
+\contentsline {chapter}{\numberline {3}Materials and Methodology}{16}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Problem Formulation}{16}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Data Description}{16}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Categorical Feature Analysis}{18}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Formal Problem Statement}{20}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Adopted Methodology}{20}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Anomaly Injection}{22}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Hierarchical Data Structures}{26}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Size of the Search Space}{26}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Grammar}{27}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}From Genotype to Hierarchy}{28}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}From Grammar to Series}{28}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Fitness Evaluation}{29}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Matrix Profile Scoring}{29}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Weighted AUC}{30}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Evaluation Procedure}{30}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Genetic Programming Implementation}{31}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Genome Structure}{32}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Search Operators and Parameters}{33}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Technological Tools and Computational Environment}{34}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Reused and Developed Components}{35}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Computational Environment}{36}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Reproducibility}{36}{subsection.3.7.3}%
+\contentsline {chapter}{\numberline {4}Results and Discussion}{37}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Experimental Setup}{37}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Data, Split and Labels}{37}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Evaluation Metrics}{37}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Search Configuration}{38}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Baselines and Statistical Testing}{38}{subsection.4.1.4}%
+\contentsline {section}{\numberline {4.2}Performance Analysis}{38}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Comparison with Fixed Baselines}{38}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Robustness Check: Pooled Scoring}{40}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Hierarchy Size and Detection Quality}{41}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Generalisation}{41}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Time Series Visualisation}{41}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Genetic Programming Analysis}{44}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Fitness Evolution}{44}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Best Evolved Hierarchy}{44}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Structure Across Runs}{46}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Discussion}{47}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Research Objectives}{47}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Sensitivity to the Evaluation Metric}{47}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Generalisation Gap}{48}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Parsimony and Interpretability}{48}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Behaviour of the Matrix Profile Scorer}{48}{subsection.4.5.5}%
+\contentsline {subsection}{\numberline {4.5.6}Relation to Previous Work}{48}{subsection.4.5.6}%
+\contentsline {section}{\numberline {4.6}Limitations}{48}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Conclusions and Future Works}{50}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusions}{50}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Future Work}{51}{section.5.2}%

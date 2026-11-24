@@ -136,7 +136,7 @@ An operator of selection uses fitness to choose parents; crossover mixes element
 
 \begin{figure}[H]
     \centering
-    \includegraphics[scale=0.5]{figures/GP_cicle.png}
+    \includegraphics[width=0.9\textwidth]{figures/GP_cicle.png}
     \caption[Generational loop in an evolutionary algorithm]{Generational loop in an evolutionary algorithm.
     From a population of solutions, individuals are selected to reproduce by crossover and mutation; offspring are evaluated and incorporated; and a survival operator restores the population size.
     Source: adapted from standard evolutionary-algorithm schematics (see also \textcite{koza1992}).}
@@ -153,25 +153,13 @@ A formal grammar is a set of rules that define a language's syntax and allow gen
 In \ac{GE}, the genotype is an integer vector rather than a tree; the grammar maps those vectors to valid phenotypes.
 This representation supports flexible adaptation to different grammar structures.
 
-The process of Grammatical Evolution involves the following steps:
-\begin{enumerate}
-    \item Define a \ac{BNF} representation of the grammar;
-    \item Randomly generate genotypes as integer vectors;
-    \item Evaluate fitness by mapping genotypes to phenotypes and testing them against the fitness function;
-    \item Use genetic operators such as crossover and mutation to evolve the population of genotypes;
-    \item Repeat steps 3 and 4 until a satisfactory solution is found or a stopping criterion is met.
-\end{enumerate}
+The process of Grammatical Evolution starts with the definition of a \ac{BNF} representation of the grammar, after which an initial population of genotypes is generated at random as integer vectors.
+The fitness of each genotype is then evaluated by mapping it to its phenotype and testing the phenotype against the fitness function, and genetic operators such as crossover and mutation are applied to evolve the population of genotypes.
+Evaluation and variation are repeated until a satisfactory solution is found or a stopping criterion is met.
 
 \subsection{Backus-Naur Form}
 
-A \ac{BNF} grammar describes the syntax of a language as a tuple of four sets:
-\begin{itemize}
-    \item $T$: the terminal set;
-    \item $N$: the non-terminal set;
-    \item $P$: the set of production rules;
-    \item $S$: the start symbol (a member of $N$).
-\end{itemize}
-
+A \ac{BNF} grammar describes the syntax of a language as a tuple of four elements: the terminal set $T$, the non-terminal set $N$, the set of production rules $P$, and the start symbol $S$, which is a member of $N$.
 For example, consider a simple grammar for mathematical expressions with addition, subtraction, multiplication, and division, using variables $x$ and $y$:
 \[
 T = \{+, -, /, *, x, y\}, \qquad
@@ -200,14 +188,10 @@ The general rule is
 where $\text{gene\_value}$ is the current integer from the genotype, $r$ is the number of production choices available for the current non-terminal, and $\text{selected\_option}$ is the (zero-based) index of the chosen production.
 
 The first gene is 4 and $\langle e \rangle$ has two options, so $4 \bmod 2 = 0$ selects $\langle e \rangle \langle o \rangle \langle e \rangle$.
-Continuing left-to-right:
-\begin{enumerate}
-    \item With gene 15, $15 \bmod 2 = 1$ replaces the first $\langle e \rangle$ with $\langle v \rangle$;
-    \item With gene 75, $75 \bmod 2 = 1$ replaces $\langle v \rangle$ with $y$;
-    \item With gene 8, $8 \bmod 4 = 0$ replaces $\langle o \rangle$ with $+$;
-    \item With gene 41, $41 \bmod 2 = 1$ replaces the remaining $\langle e \rangle$ with $\langle v \rangle$;
-    \item With gene 12, $12 \bmod 2 = 0$ replaces $\langle v \rangle$ with $x$.
-\end{enumerate}
+The mapping then continues from left to right.
+With gene 15, $15 \bmod 2 = 1$ replaces the first $\langle e \rangle$ with $\langle v \rangle$, and with gene 75, $75 \bmod 2 = 1$ replaces that $\langle v \rangle$ with $y$.
+With gene 8, $8 \bmod 4 = 0$ replaces $\langle o \rangle$ with $+$.
+With gene 41, $41 \bmod 2 = 1$ replaces the remaining $\langle e \rangle$ with $\langle v \rangle$, and finally, with gene 12, $12 \bmod 2 = 0$ replaces this $\langle v \rangle$ with $x$.
 The final expression is $y + x$.
 
 \subsection{Initialization Phase}
@@ -249,20 +233,12 @@ Elitism helps preserve high-quality solutions while the rest of the population c
 \subsection{Precision and Recall}
 
 In anomaly detection, precision and recall provide complementary perspectives on model performance, especially under class imbalance (e.g., rare fraud cases among many legitimate events).
-
-\subsubsection{Precision}
-\label{subsec:precision}
-
 Precision quantifies a model's ability to minimise false-positive classifications:
 \begin{equation}
     \text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}},
 \end{equation}
 where $\text{TP}$ denotes true positives and $\text{FP}$ false positives.
-
-\subsubsection{Recall}
-\label{subsec:recall}
-
-Recall evaluates how completely positive cases are identified:
+Recall, in turn, evaluates how completely positive cases are identified:
 \begin{equation}
     \text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}},
 \end{equation}
@@ -290,13 +266,7 @@ The Area Under the ROC Curve (\ac{AUC}) is a common performance metric for binar
 It measures the classifier's capacity to discriminate between classes.
 
 \subsubsection{Interpretation and Calculation}
-\ac{AUC} values range from 0 to 1, where:
-\begin{itemize}
-    \item 0.5 indicates random guessing;
-    \item 1 represents perfect separability;
-    \item values below 0.5 suggest inverted ranking.
-\end{itemize}
-
+\ac{AUC} values range from 0 to 1: a value of 0.5 indicates random guessing, 1 represents perfect separability, and values below 0.5 suggest an inverted ranking.
 The Wilcoxon--Mann--Whitney statistic provides a non-parametric \ac{AUC} estimate \parencite{hanley1982}:
 \begin{equation}
     \text{AUC} = \frac{\sum_{i=1}^{n_+} \sum_{j=1}^{n_-} \mathbf{1}(s_i^+ > s_j^-)}{n_+ \cdot n_-},
